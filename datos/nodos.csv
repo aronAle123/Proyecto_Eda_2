@@ -1,0 +1,32 @@
+id_nodo,nombre,tipo,x,y
+B01,Local A - Norte,bodega,400,60
+B02,Local B - Sur,bodega,400,640
+C01,Cotocollao,centro,380,150
+C02,Iñaquito,centro,460,200
+C03,La Magdalena,centro,380,400
+C04,Chillogallo,centro,300,460
+P01,Calderon,punto_entrega,430,10
+P02,Ponceano,punto_entrega,320,40
+P03,El Condado,punto_entrega,200,110
+P04,Carcelen,punto_entrega,300,100
+P05,Comite del Pueblo,punto_entrega,570,120
+P06,El Inca,punto_entrega,505,160
+P07,Kennedy,punto_entrega,610,190
+P08,El Bosque,punto_entrega,340,220
+P09,La Carolina,punto_entrega,480,245
+P10,La Mariscal,punto_entrega,430,280
+P11,Guapulo,punto_entrega,520,300
+P12,Cumbaya,punto_entrega,620,260
+P13,La Floresta,punto_entrega,470,310
+P14,Centro Historico,punto_entrega,400,340
+P15,Itchimbia,punto_entrega,490,375
+P16,La Libertad,punto_entrega,330,355
+P17,Chimbacalle,punto_entrega,460,455
+P18,Chilibulo,punto_entrega,240,430
+P19,La Ferroviaria,punto_entrega,410,495
+P20,Solanda,punto_entrega,280,545
+P21,San Rafael,punto_entrega,520,520
+P22,Quitumbe,punto_entrega,410,560
+P23,Turubamba,punto_entrega,340,600
+P24,Guamani,punto_entrega,300,660
+P25,Zona Aislada,punto_entrega,700,500

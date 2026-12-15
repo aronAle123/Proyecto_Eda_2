@@ -1,0 +1,9 @@
+id_nodo,nombre,tipo,x,y
+B01,Carcelen,bodega,100,50
+B02,Quitumbe,bodega,100,450
+C01,El Labrador,centro,250,100
+C02,La Carolina,centro,300,250
+P01,La Mariscal,punto_entrega,450,250
+P02,La Floresta,punto_entrega,350,380
+P03,El Ejido,punto_entrega,500,350
+P04,Centro Historico,punto_entrega,400,450

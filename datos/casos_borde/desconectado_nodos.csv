@@ -1,0 +1,5 @@
+id_nodo,nombre,tipo,x,y
+B01,Bodega_A,bodega,0,0
+P01,Entrega_A,punto_entrega,1,0
+B02,Bodega_B,bodega,5,5
+P02,Entrega_B,punto_entrega,6,5
