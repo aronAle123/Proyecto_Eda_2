@@ -5,6 +5,7 @@ from algoritmos.bfs import bfs, ruta_menos_paradas
 from algoritmos.dfs import dfs, componentes, encontrar_ciclo
 from algoritmos.prim import prim
 from estructuras.grafo import Grafo
+from algoritmos.kruskal import kruskal
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATOS = os.path.join(BASE, "datos")
@@ -65,6 +66,15 @@ def ejecutar_prim(grafo):
     print(f"Aristas seleccionadas ({len(res['aristas'])}): {res['aristas']}")
     print(f"Costo total: {res['costo_total']:.2f} km")
 
+def ejecutar_kruskal(grafo):
+    print("\n--- Kruskal (solo bodegas y centros) ---")
+    res = kruskal(grafo, mostrar=True)
+    tipo = "Bosque (red desconectada)" if res["es_bosque"] else "Árbol de expansión mínima"
+    print(f"\nResultado: {tipo}")
+    print(f"Componentes ({len(res['componentes'])}): {res['componentes']}")
+    print(f"Aristas seleccionadas ({len(res['aristas'])}): {res['aristas']}")
+    print(f"Costo total: {res['costo_total']:.2f} km")
+
 
 def main():
     grafo = cargar_red_menu()
@@ -73,8 +83,9 @@ def main():
         print("1. Ejecutar BFS")
         print("2. Ejecutar DFS")
         print("3. Ejecutar Prim (bodegas y centros)")
-        print("4. Cambiar de red")
-        print("5. Salir")
+        print("4. Ejecutar Kruskal (bodegas y centros)")
+        print("5. Cambiar de red")
+        print("6. Salir")
         opcion = input("Elige una opción: ").strip()
 
         if opcion == "1":
@@ -84,8 +95,10 @@ def main():
         elif opcion == "3":
             ejecutar_prim(grafo)
         elif opcion == "4":
-            grafo = cargar_red_menu()
+            ejecutar_kruskal(grafo)
         elif opcion == "5":
+            grafo = cargar_red_menu()
+        elif opcion == "6":
             print("Saliendo...")
             break
         else:

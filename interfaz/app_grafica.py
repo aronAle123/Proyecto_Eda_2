@@ -18,6 +18,7 @@ from estructuras.grafo import Grafo
 from interfaz import widgets as w
 from interfaz.vista_mapa import VistaMapa, dibujar_forma_tipo
 from modelos.cargador_csv import ErrorDatos
+from algoritmos.kruskal import kruskal
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATOS = os.path.join(RAIZ, "datos")
@@ -76,10 +77,11 @@ class AppGrafica:
         mitad = (ancho - 8) // 2
         self.botones_alg = [
             w.Boton((x0, y, mitad, 34), "BFS", "bfs"),
-            w.Boton((x0 + mitad + 8, y, mitad, 34), "Prim", "prim"),
-            w.Boton((x0, y + 42, mitad, 34), "DFS completo", "dfs"),
-            w.Boton((x0 + mitad + 8, y + 42, mitad, 34), "DFS desde origen", "dfs_origen"),
-            w.Boton((x0, y + 84, ancho, 30), "Limpiar", "limpiar"),
+            w.Boton((x0 + mitad + 8, y, mitad, 34), "DFS completo", "dfs"),
+            w.Boton((x0, y + 42, mitad, 34), "Prim", "prim"),
+            w.Boton((x0 + mitad + 8, y + 42, mitad, 34), "Kruskal", "kruskal"),
+            w.Boton((x0, y + 84, mitad, 30), "DFS origen", "dfs_origen"),
+            w.Boton((x0 + mitad + 8, y + 84, mitad, 30), "Limpiar", "limpiar"),
         ]
 
     # ---------- acciones ----------
@@ -136,6 +138,8 @@ class AppGrafica:
             self._mostrar_dfs_origen()
         elif accion == "prim":
             self._mostrar_prim()
+        elif accion == "kruskal":
+            self._mostrar_kruskal() 
 
     def _mostrar_bfs(self):
         d, _ = bfs(self.grafo, self.origen)
@@ -209,6 +213,22 @@ class AppGrafica:
         self.resultado = {"nodos_color": color_de, "aristas_color": aristas}
         tipo = "Bosque (red troncal desconectada)" if res["es_bosque"] else "Árbol de expansión mínima"
         self.lineas = ["Prim: red troncal (bodegas y centros)", tipo,
+                       f"Costo total: {res['costo_total']:g} km", "",
+                       f"Árboles: {len(res['componentes'])}"]
+        self.lineas += [f"  {i + 1}. {', '.join(a)}" for i, a in enumerate(res["componentes"])]
+        self.lineas += ["", "Vías elegidas:"]
+        self.lineas += [f"  {u} -- {v}  ({c:g} km)" for u, v, c in res["aristas"]]
+
+    def _mostrar_kruskal(self):
+        res = kruskal(self.grafo)
+        color_de = {}
+        for i, arbol in enumerate(res["componentes"]):
+            for v in arbol:
+                color_de[v] = w.COLORES_GRUPOS[i % len(w.COLORES_GRUPOS)]
+        aristas = {tuple(sorted((u, v))): color_de[u] for u, v, _ in res["aristas"]}
+        self.resultado = {"nodos_color": color_de, "aristas_color": aristas}
+        tipo = "Bosque (red troncal desconectada)" if res["es_bosque"] else "Árbol de expansión mínima"
+        self.lineas = ["Kruskal: red troncal (bodegas y centros)", tipo,
                        f"Costo total: {res['costo_total']:g} km", "",
                        f"Árboles: {len(res['componentes'])}"]
         self.lineas += [f"  {i + 1}. {', '.join(a)}" for i, a in enumerate(res["componentes"])]
